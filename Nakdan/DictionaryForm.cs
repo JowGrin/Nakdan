@@ -1,184 +1,200 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Nakdan
 {
     public partial class DictionaryForm : Form
     {
+        private enum SelectionType
+        {
+            None,
+            Word,
+            Nikud
+        }
+
+        private SelectionType activeSelection = SelectionType.None;
+
+        private readonly StringComparer hebrewComparer =
+            StringComparer.Create(
+                new CultureInfo("he-IL"),
+                false
+            );
+
         public DictionaryForm()
         {
             InitializeComponent();
 
-            // טעינה בלי לדרוס נתונים שכבר נטענו
             DictionaryManager.EnsureLoaded();
 
-            RefreshDictionary();
+            RefreshWordList();
         }
 
-        private void DictionaryForm_Load(object sender, EventArgs e)
-        {
-
+        // חיפוש מילים תוך כדי הקלדה
+        private void txtSearch_TextChanged(object sender, EventArgs e) {
+            RefreshWordList();
         }
 
-        
-
-        private void btnDeleteWord_Click(object sender, EventArgs e)
+        // הצגת המילים לפי החיפוש
+        private void RefreshWordList()
         {
-            if (dgvDictionary.SelectedRows.Count == 0)
+            string search = txtSearch.Text.Trim();
+
+            lstWords.Items.Clear();
+            lstNikudOptions.Items.Clear();
+
+            activeSelection = SelectionType.None;
+
+            var words = DictionaryManager.Words.Keys
+                .Where(word =>
+                    word.IndexOf(
+                        search,
+                        StringComparison.CurrentCultureIgnoreCase
+                    ) >= 0
+                )
+                .OrderBy(word => word, hebrewComparer)
+                .ToList();
+
+            foreach (string word in words)
             {
-                MessageBox.Show("בחר מילה למחיקה.");
-                return;
-            }
-
-            string word = dgvDictionary.SelectedRows[0]
-                .Cells["colWord"].Value?.ToString();
-
-            if (string.IsNullOrEmpty(word))
-                return;
-
-            var result = MessageBox.Show(
-                $"האם למחוק את המילה '{word}'?\n\n" +
-                "כל אפשרויות הניקוד שלה יימחקו!",
-                "מחיקת מילה",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-                );
-
-            if (result != DialogResult.Yes)
-                return;
-
-            DictionaryManager.Words.Remove(word);
-
-            DictionaryManager.Save();
-            RefreshDictionary();
-        }
-
-        private void dgvDictionary_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void RefreshDictionary()
-        {
-            dgvDictionary.Rows.Clear();
-
-            foreach (var item in DictionaryManager.Words)
-            {
-                foreach (string nikud in item.Value)
-                {
-                    dgvDictionary.Rows.Add(item.Key, nikud);
-                }
+                lstWords.Items.Add(word);
             }
 
             lblCount.Text =
-                $"מספר מילים: {DictionaryManager.Words.Count}";
-
-            dgvDictionary.ClearSelection();
+                $"מספר מילים במילון: {DictionaryManager.Words.Count}";
         }
 
-        private void lblWord_Click(object sender, EventArgs e)
+        // בחירת מילה
+        private void lstWords_SelectedIndexChanged(
+            object sender, EventArgs e)
         {
+            if (lstWords.SelectedItem == null)
+                return;
 
+            activeSelection = SelectionType.Word;
+
+            string word = lstWords.SelectedItem.ToString();
+
+            lstNikudOptions.Items.Clear();
+
+            if (DictionaryManager.Words.TryGetValue(
+                word, out var options))
+            {
+                foreach (string option in options)
+                {
+                    lstNikudOptions.Items.Add(option);
+                }
+            }
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        // בחירת אפשרות ניקוד
+        private void lstNikudOptions_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (dgvDictionary.SelectedRows.Count == 0)
+            if (lstNikudOptions.SelectedItem == null)
+                return;
+
+            activeSelection = SelectionType.Nikud;
+        }
+
+
+        // כפתור מחיקה יחיד
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (activeSelection == SelectionType.None)
             {
                 MessageBox.Show(
-                    "בחר אפשרות ניקוד למחיקה.",
-                    "הודעה",
+                    "בחר מילה או אפשרות ניקוד למחיקה.",
+                    "מחיקה",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
-                    );
+                );
                 return;
             }
 
-            var row = dgvDictionary.SelectedRows[0];
+            // מחיקת מילה שלמה
+            if (activeSelection == SelectionType.Word)
+            {
+                if (lstWords.SelectedItem == null)
+                    return;
 
-            string word = row.Cells["colWord"].Value?.ToString();
-            string nikud = row.Cells["colNikud"].Value?.ToString();
+                string word = lstWords.SelectedItem.ToString();
 
-            if (string.IsNullOrEmpty(word) ||
-                string.IsNullOrEmpty(nikud))
-                return;
-
-            var result = MessageBox.Show(
-                $"למחוק את אפשרות הניקוד:\n\n{nikud} ?",
-                "אישור מחיקה",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
+                var result = MessageBox.Show(
+                    $"האם למחוק את המילה '{word}'?\n\n" +
+                    "כל אפשרויות הניקוד שלה יימחקו.",
+                    "מחיקת מילה",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
                 );
 
-            if (result != DialogResult.Yes)
-                return;
+                if (result != DialogResult.Yes)
+                    return;
 
-            if (DictionaryManager.Words.TryGetValue(word, out var options))
-            {
-                options.Remove(nikud);
-
-                // אם לא נשארו אפשרויות ניקוד, מוחקים את המילה
-                if (options.Count == 0)
-                    DictionaryManager.Words.Remove(word);
-
+                DictionaryManager.Words.Remove(word);
                 DictionaryManager.Save();
-                RefreshDictionary();
+
+                RefreshWordList();
+            }
+
+            // מחיקת אפשרות ניקוד אחת
+            else if (activeSelection == SelectionType.Nikud)
+            {
+                if (lstWords.SelectedItem == null ||
+                    lstNikudOptions.SelectedItem == null)
+                    return;
+
+                string word = lstWords.SelectedItem.ToString();
+                string nikud = lstNikudOptions.SelectedItem.ToString();
+
+                var result = MessageBox.Show(
+                    $"למחוק את אפשרות הניקוד:\n\n{nikud} ?",
+                    "מחיקת אפשרות ניקוד",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                if (DictionaryManager.Words.TryGetValue(
+                    word, out var options))
+                {
+                    options.Remove(nikud);
+
+                    if (options.Count == 0)
+                    {
+                        DictionaryManager.Words.Remove(word);
+                        RefreshWordList();
+                    }
+                    else
+                    {
+                        string selectedWord = word;
+
+                        DictionaryManager.Save();
+
+                        // רענון אפשרויות הניקוד בלבד
+                        lstNikudOptions.Items.Clear();
+
+                        foreach (string option in options)
+                        {
+                            lstNikudOptions.Items.Add(option);
+                        }
+
+                        activeSelection = SelectionType.Word;
+                    }
+
+                    DictionaryManager.Save();
+                }
             }
         }
 
-        private void btnDeleteVarient_Click(object sender, EventArgs e)
-        {
-            if (dgvDictionary.SelectedRows.Count == 0)
-            {
-                MessageBox.Show(
-                    "בחר אפשרות ניקוד למחיקה.",
-                    "הודעה",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                    );
-                return;
-            }
-
-            var row = dgvDictionary.SelectedRows[0];
-
-            string word = row.Cells["colWord"].Value?.ToString();
-            string nikud = row.Cells["colNikud"].Value?.ToString();
-
-            if (string.IsNullOrEmpty(word) ||
-                string.IsNullOrEmpty(nikud))
-                return;
-
-            var result = MessageBox.Show(
-                $"למחוק את אפשרות הניקוד:\n\n{nikud} ?",
-                "אישור מחיקה",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-                );
-
-            if (result != DialogResult.Yes)
-                return;
-
-            if (DictionaryManager.Words.TryGetValue(word, out var options))
-            {
-                options.Remove(nikud);
-
-                // אם לא נשארו אפשרויות ניקוד, מוחקים את המילה
-                if (options.Count == 0)
-                    DictionaryManager.Words.Remove(word);
-
-                DictionaryManager.Save();
-                RefreshDictionary();
-            }
-        }
-
-        private void btnClearDictionary_Click(object sender, EventArgs e)
+        // מחיקת כל המילון
+        private void btnClearDictionary_Click(
+            object sender, EventArgs e)
         {
             var result = MessageBox.Show(
                 "אזהרה!\n\n" +
@@ -190,24 +206,35 @@ namespace Nakdan
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Stop,
                 MessageBoxDefaultButton.Button2,
-                MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign
-                );
+                MessageBoxOptions.RtlReading |
+                MessageBoxOptions.RightAlign
+            );
 
             if (result != DialogResult.Yes)
                 return;
 
             DictionaryManager.Words.Clear();
-
             DictionaryManager.Save();
-            RefreshDictionary();
+
+            RefreshWordList();
 
             MessageBox.Show(
                 "המילון נמחק.",
                 "הפעולה הושלמה",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
-                );
+            );
         }
-    
+
+        // אירועים ישנים – נשארים כדי למנוע שגיאות
+        // אם הם עדיין מחוברים ב-Designer
+        private void DictionaryForm_Load(object sender, EventArgs e) { }
+        private void dgvDictionary_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
+        private void lblWord_Click(object sender, EventArgs e) { }
+        private void label1_Click(object sender, EventArgs e) { }
+        private void btnDeleteWord_Click(object sender, EventArgs e) { }
+        private void btnDeleteVarient_Click(object sender, EventArgs e) { }
+        
+        
     }
 }

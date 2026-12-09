@@ -314,6 +314,144 @@ namespace Nakdan
                 $"דילוג על {skipped} אפשרויות שכבר קיימות."
             );
         }
+
+        private void btnMunachT(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A3");
+        }
+
+        private void btnKadma_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A8");
+        }
+
+        private void btnPashta_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0599");
+        }
+
+        private void btnZarka_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0598");
+        }
+
+        private void btnSegolT_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0592");
+        }
+
+        private void btnReviei_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0597");
+        }
+
+        private void btnMahapach_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A4");
+        }
+
+        private void btnZakefKatan_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0594");
+        }
+
+        private void btnZakefGadol_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0595");
+        }
+
+        private void btnTipcha_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0596");
+        }
+
+        private void btnEtnachta_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0591");
+        }
+
+        private void btnPazer_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A1");
+        }
+
+        private void btnTlishaKtana_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A9");
+        }
+
+        private void btnTlishaGdola_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A0");
+        }
+
+        private void btnAzlaGeresh_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u059C");
+        }
+
+        private void btnGershayim_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u059E");
+        }
+
+        private void btnDarga_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A7");
+        }
+
+        private void btnTevir_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u059B");
+        }
+
+        private void btnShalshelet_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u0593");
+        }
+
+        private void btnKarneyPara_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u059F");
+        }
+
+        private void btnMerchaKfula_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A6");
+        }
+
+        private void btnYerachBrnYomo_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05AA");
+        }
+
+        private void btnMeteg_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05BD");
+        }
     }
 
 }
