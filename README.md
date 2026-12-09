@@ -51,7 +51,7 @@ Nakdan is released under the **MIT License**. See the [LICENSE](LICENSE) file fo
 
 # נקדן – תוסף ניקוד עברי ל-Microsoft Word
 
-**Nakdan (נקדן)** הוא תוסף ל-Microsoft Word שנועד להפוך את הוספת הניקוד בעברית לפשוטה ונוחה יותר.
+**נקדן (Nakdan)** הוא תוסף ל-Microsoft Word שנועד להפוך את הוספת הניקוד בעברית לפשוטה ונוחה יותר.
 
 התוסף מספק כלים להוספת סימני ניקוד לטקסט, ניקוד אוטומטי באמצעות מילון, וניהול מילון אישי.
 
