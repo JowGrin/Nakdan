@@ -1,0 +1,319 @@
+﻿using Microsoft.Office.Tools.Ribbon;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace Nakdan
+{
+    public partial class NikudRibbon
+    {
+        private void Ribbon1_Load(object sender, RibbonUIEventArgs e)
+        {
+
+        }
+
+        private void btnShva_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B0");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnHatafSegol_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B1");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnHatafPatach_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B2");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnHatafKamatz_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B3");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnChirik_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B4");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnTzire_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B5");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnSegol_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B6");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnPatach_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B7");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnKamatz_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B8");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnCholam_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05B9");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnCholamHaser_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05BA");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnKubutz_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            selection.TypeText("\u05BB");
+            selection.MoveRight(
+                Microsoft.Office.Interop.Word.WdUnits.wdCharacter,
+                1
+            );
+        }
+
+        private void btnDagesh_Click(object sender, RibbonControlEventArgs e)
+        {
+            Globals.ThisAddIn.Application.Selection.TypeText("\u05BC");
+        }
+
+        private void btnDictionary_Click(
+            object sender,
+            Microsoft.Office.Tools.Ribbon.RibbonControlEventArgs e)
+        {
+            using (var form = new DictionaryForm())
+            {
+                form.ShowDialog();
+            }
+        }
+
+
+        private void btnAutoNikud_Click(
+            object sender,
+            Microsoft.Office.Tools.Ribbon.RibbonControlEventArgs e)
+        {
+            DictionaryManager.EnsureLoaded();
+
+            var wordApp = Globals.ThisAddIn.Application;
+            var selection = wordApp.Selection;
+
+            if (selection == null || string.IsNullOrWhiteSpace(selection.Text))
+            {
+                System.Windows.Forms.MessageBox.Show("סמן תחילה טקסט לניקוד.");
+                return;
+            }
+
+            string text = selection.Text;
+            int startPosition = selection.Range.Start;
+            int offset = 0;
+
+            var document = selection.Document;
+
+            var regex = new System.Text.RegularExpressions.Regex(
+                @"[\u05D0-\u05EA\u05B0-\u05BB\u05BC-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]+"
+            );
+
+            var matches = regex.Matches(text);
+
+            foreach (System.Text.RegularExpressions.Match match in matches)
+            {
+                string word = match.Value;
+                string cleanWord = DictionaryManager.RemoveNikud(word);
+
+                if (!DictionaryManager.Words.TryGetValue(
+                    cleanWord, out var options))
+                {
+                    continue;
+                }
+
+                if (options == null || options.Count == 0)
+                    continue;
+
+                int wordStart = startPosition + match.Index + offset;
+                int wordEnd = wordStart + word.Length;
+
+                var wordRange = document.Range(wordStart, wordEnd);
+
+                string chosenNikud = null;
+
+                if (options.Count == 1)
+                {
+                    chosenNikud = options[0];
+                }
+                else
+                {
+                    // סימון המילה הנוכחית במסמך
+                    wordRange.Select();
+
+                    // רענון התצוגה לפני פתיחת החלון
+                    wordApp.ScreenRefresh();
+                    System.Windows.Forms.Application.DoEvents();
+
+                    using (var form = new NikudChoiceForm(word, options))
+                    {
+                        if (form.ShowDialog() ==
+                            System.Windows.Forms.DialogResult.OK)
+                        {
+                            chosenNikud = form.SelectedNikud;
+                        }
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(chosenNikud))
+                {
+                    wordRange.Text = chosenNikud;
+
+                    offset += chosenNikud.Length - word.Length;
+
+                    // הצגת השינוי מיד במסמך
+                    wordApp.ScreenRefresh();
+                    System.Windows.Forms.Application.DoEvents();
+                }
+            }
+
+            // החזרת התצוגה למסמך לאחר סיום התהליך
+            wordApp.ScreenRefresh();
+        }
+
+
+
+        private void btnAddToDictionary_Click(
+    object sender,
+    RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            string selectedText = selection.Text;
+
+            if (string.IsNullOrWhiteSpace(selectedText))
+            {
+                MessageBox.Show("יש לסמן טקסט תחילה.");
+                return;
+            }
+
+            // חילוץ מילים בעברית, כולל סימני ניקוד
+            var matches = System.Text.RegularExpressions.Regex.Matches(
+                selectedText,
+                @"[\u05D0-\u05EA\u05B0-\u05BB\u05BC-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]+"
+            );
+
+            int added = 0;
+            int skipped = 0;
+
+            foreach (System.Text.RegularExpressions.Match match in matches)
+            {
+                string vocalizedWord = match.Value;
+
+                // דילוג על מילים שאין בהן סימני ניקוד
+                if (!System.Text.RegularExpressions.Regex.IsMatch(
+                    vocalizedWord,
+                    @"[\u05B0-\u05BB\u05BC-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]"
+                ))
+                {
+                    skipped++;
+                    continue;
+                }
+
+                // חילוץ המילה ללא ניקוד
+                string cleanWord =
+                    DictionaryManager.RemoveNikud(vocalizedWord);
+
+                if (string.IsNullOrWhiteSpace(cleanWord))
+                    continue;
+
+                int before = DictionaryManager.Words.ContainsKey(cleanWord)
+                    ? DictionaryManager.Words[cleanWord].Count
+                    : 0;
+
+                DictionaryManager.AddWord(cleanWord, vocalizedWord);
+
+                int after = DictionaryManager.Words[cleanWord].Count;
+
+                if (after > before)
+                    added++;
+                else
+                    skipped++;
+            }
+
+            MessageBox.Show(
+                $"נוספו {added} אפשרויות ניקוד.\n" +
+                $"דילוג על {skipped} אפשרויות שכבר קיימות."
+            );
+        }
+    }
+
+}
