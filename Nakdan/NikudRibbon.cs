@@ -327,6 +327,12 @@ namespace Nakdan
             selection.TypeText("\u05A8");
         }
 
+        private void btnAzla_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u059C");
+        }
+
         private void btnPashta_Click(object sender, RibbonControlEventArgs e)
         {
             var selection = Globals.ThisAddIn.Application.Selection;
@@ -369,6 +375,12 @@ namespace Nakdan
             selection.TypeText("\u0595");
         }
 
+        private void btnMercha_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u05A5");
+        }
+
         private void btnTipcha_Click(object sender, RibbonControlEventArgs e)
         {
             var selection = Globals.ThisAddIn.Application.Selection;
@@ -399,12 +411,6 @@ namespace Nakdan
             selection.TypeText("\u05A0");
         }
 
-        private void btnAzlaGeresh_Click(object sender, RibbonControlEventArgs e)
-        {
-            var selection = Globals.ThisAddIn.Application.Selection;
-            selection.TypeText("\u059C");
-        }
-
         private void btnGershayim_Click(object sender, RibbonControlEventArgs e)
         {
             var selection = Globals.ThisAddIn.Application.Selection;
@@ -421,6 +427,11 @@ namespace Nakdan
         {
             var selection = Globals.ThisAddIn.Application.Selection;
             selection.TypeText("\u059B");
+        }
+        private void btnYetiv_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+            selection.TypeText("\u059A");
         }
 
         private void btnShalshelet_Click(object sender, RibbonControlEventArgs e)
