@@ -34,7 +34,7 @@
     <PublishUrl>C:\Users\Avi Levi\Documents\תוכנות\Nakdan_installer\publish\</PublishUrl>
     <InstallUrl />
     <TargetCulture>he</TargetCulture>
-    <ApplicationVersion>1.0.0.3</ApplicationVersion>
+    <ApplicationVersion>1.0.0.4</ApplicationVersion>
     <AutoIncrementApplicationRevision>true</AutoIncrementApplicationRevision>
     <UpdateEnabled>true</UpdateEnabled>
     <UpdateInterval>7</UpdateInterval>
