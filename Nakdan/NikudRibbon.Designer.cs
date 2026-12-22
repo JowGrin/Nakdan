@@ -37,6 +37,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NikudRibbon));
             this.tabNikud = this.Factory.CreateRibbonTab();
             this.groupNikud = this.Factory.CreateRibbonGroup();
+            this.groupActions = this.Factory.CreateRibbonGroup();
+            this.groupSearchNoNikuk = this.Factory.CreateRibbonGroup();
+            this.label1 = this.Factory.CreateRibbonLabel();
+            this.groupTaamim = this.Factory.CreateRibbonGroup();
             this.btnDagesh = this.Factory.CreateRibbonButton();
             this.btnShva = this.Factory.CreateRibbonButton();
             this.btnKamatz = this.Factory.CreateRibbonButton();
@@ -50,11 +54,12 @@
             this.btnHatafPatach = this.Factory.CreateRibbonButton();
             this.btnHatafSegol = this.Factory.CreateRibbonButton();
             this.btnCholamHaser = this.Factory.CreateRibbonButton();
-            this.groupActions = this.Factory.CreateRibbonGroup();
             this.btnDictionary = this.Factory.CreateRibbonButton();
             this.btnAutoNokud = this.Factory.CreateRibbonButton();
             this.btnAddToDictionary = this.Factory.CreateRibbonButton();
-            this.groupTaamim = this.Factory.CreateRibbonGroup();
+            this.btnCleanNikud = this.Factory.CreateRibbonButton();
+            this.btnNext = this.Factory.CreateRibbonButton();
+            this.btnPrev = this.Factory.CreateRibbonButton();
             this.btnKadma = this.Factory.CreateRibbonButton();
             this.btnPashta = this.Factory.CreateRibbonButton();
             this.btnMunach = this.Factory.CreateRibbonButton();
@@ -85,6 +90,7 @@
             this.tabNikud.SuspendLayout();
             this.groupNikud.SuspendLayout();
             this.groupActions.SuspendLayout();
+            this.groupSearchNoNikuk.SuspendLayout();
             this.groupTaamim.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -92,6 +98,7 @@
             // 
             this.tabNikud.Groups.Add(this.groupNikud);
             this.tabNikud.Groups.Add(this.groupActions);
+            this.tabNikud.Groups.Add(this.groupSearchNoNikuk);
             this.tabNikud.Groups.Add(this.groupTaamim);
             this.tabNikud.Label = "ניקוד";
             this.tabNikud.Name = "tabNikud";
@@ -113,6 +120,60 @@
             this.groupNikud.Items.Add(this.btnCholamHaser);
             this.groupNikud.Label = "ניקוד";
             this.groupNikud.Name = "groupNikud";
+            // 
+            // groupActions
+            // 
+            this.groupActions.Items.Add(this.btnDictionary);
+            this.groupActions.Items.Add(this.btnAutoNokud);
+            this.groupActions.Items.Add(this.btnAddToDictionary);
+            this.groupActions.Items.Add(this.btnCleanNikud);
+            this.groupActions.Label = "פעולות";
+            this.groupActions.Name = "groupActions";
+            // 
+            // groupSearchNoNikuk
+            // 
+            this.groupSearchNoNikuk.Items.Add(this.label1);
+            this.groupSearchNoNikuk.Items.Add(this.btnNext);
+            this.groupSearchNoNikuk.Items.Add(this.btnPrev);
+            this.groupSearchNoNikuk.Label = "חיפוש ללא ניקוד";
+            this.groupSearchNoNikuk.Name = "groupSearchNoNikuk";
+            // 
+            // label1
+            // 
+            this.label1.Label = "חפש ללא ניקוד";
+            this.label1.Name = "label1";
+            // 
+            // groupTaamim
+            // 
+            this.groupTaamim.Items.Add(this.btnKadma);
+            this.groupTaamim.Items.Add(this.btnPashta);
+            this.groupTaamim.Items.Add(this.btnMunach);
+            this.groupTaamim.Items.Add(this.btnZarka);
+            this.groupTaamim.Items.Add(this.btnSegolT);
+            this.groupTaamim.Items.Add(this.btnReviei);
+            this.groupTaamim.Items.Add(this.btnMahapach);
+            this.groupTaamim.Items.Add(this.btnZakefKatan);
+            this.groupTaamim.Items.Add(this.btnZakefGadol);
+            this.groupTaamim.Items.Add(this.btnMercha);
+            this.groupTaamim.Items.Add(this.btnTipcha);
+            this.groupTaamim.Items.Add(this.btnEtnachta);
+            this.groupTaamim.Items.Add(this.btnPazer);
+            this.groupTaamim.Items.Add(this.btnTlishaKtana);
+            this.groupTaamim.Items.Add(this.btnTlishaGdola);
+            this.groupTaamim.Items.Add(this.btnKadma2);
+            this.groupTaamim.Items.Add(this.btnAzla);
+            this.groupTaamim.Items.Add(this.btnAzlaGeresh);
+            this.groupTaamim.Items.Add(this.btnGershayim);
+            this.groupTaamim.Items.Add(this.btnDarga);
+            this.groupTaamim.Items.Add(this.btnTevir);
+            this.groupTaamim.Items.Add(this.btnYetiv);
+            this.groupTaamim.Items.Add(this.btnShalshelet);
+            this.groupTaamim.Items.Add(this.btnKarneyPara);
+            this.groupTaamim.Items.Add(this.btnMerchaKfula);
+            this.groupTaamim.Items.Add(this.btnYerachBrnYomo);
+            this.groupTaamim.Items.Add(this.btnMeteg);
+            this.groupTaamim.Label = "טעמי המקרא";
+            this.groupTaamim.Name = "groupTaamim";
             // 
             // btnDagesh
             // 
@@ -231,17 +292,10 @@
             this.btnCholamHaser.ShowImage = true;
             this.btnCholamHaser.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnCholamHaser_Click);
             // 
-            // groupActions
-            // 
-            this.groupActions.Items.Add(this.btnDictionary);
-            this.groupActions.Items.Add(this.btnAutoNokud);
-            this.groupActions.Items.Add(this.btnAddToDictionary);
-            this.groupActions.Label = "פעולות";
-            this.groupActions.Name = "groupActions";
-            // 
             // btnDictionary
             // 
             this.btnDictionary.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnDictionary.Image = ((System.Drawing.Image)(resources.GetObject("btnDictionary.Image")));
             this.btnDictionary.Label = "מילון";
             this.btnDictionary.Name = "btnDictionary";
             this.btnDictionary.ShowImage = true;
@@ -250,6 +304,7 @@
             // btnAutoNokud
             // 
             this.btnAutoNokud.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnAutoNokud.Image = ((System.Drawing.Image)(resources.GetObject("btnAutoNokud.Image")));
             this.btnAutoNokud.Label = "ניקוד אוטומטי";
             this.btnAutoNokud.Name = "btnAutoNokud";
             this.btnAutoNokud.ShowImage = true;
@@ -258,42 +313,35 @@
             // btnAddToDictionary
             // 
             this.btnAddToDictionary.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnAddToDictionary.Image = ((System.Drawing.Image)(resources.GetObject("btnAddToDictionary.Image")));
             this.btnAddToDictionary.Label = "הוסף למילון";
             this.btnAddToDictionary.Name = "btnAddToDictionary";
             this.btnAddToDictionary.ShowImage = true;
             this.btnAddToDictionary.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnAddToDictionary_Click);
             // 
-            // groupTaamim
+            // btnCleanNikud
             // 
-            this.groupTaamim.Items.Add(this.btnKadma);
-            this.groupTaamim.Items.Add(this.btnPashta);
-            this.groupTaamim.Items.Add(this.btnMunach);
-            this.groupTaamim.Items.Add(this.btnZarka);
-            this.groupTaamim.Items.Add(this.btnSegolT);
-            this.groupTaamim.Items.Add(this.btnReviei);
-            this.groupTaamim.Items.Add(this.btnMahapach);
-            this.groupTaamim.Items.Add(this.btnZakefKatan);
-            this.groupTaamim.Items.Add(this.btnZakefGadol);
-            this.groupTaamim.Items.Add(this.btnMercha);
-            this.groupTaamim.Items.Add(this.btnTipcha);
-            this.groupTaamim.Items.Add(this.btnEtnachta);
-            this.groupTaamim.Items.Add(this.btnPazer);
-            this.groupTaamim.Items.Add(this.btnTlishaKtana);
-            this.groupTaamim.Items.Add(this.btnTlishaGdola);
-            this.groupTaamim.Items.Add(this.btnKadma2);
-            this.groupTaamim.Items.Add(this.btnAzla);
-            this.groupTaamim.Items.Add(this.btnAzlaGeresh);
-            this.groupTaamim.Items.Add(this.btnGershayim);
-            this.groupTaamim.Items.Add(this.btnDarga);
-            this.groupTaamim.Items.Add(this.btnTevir);
-            this.groupTaamim.Items.Add(this.btnYetiv);
-            this.groupTaamim.Items.Add(this.btnShalshelet);
-            this.groupTaamim.Items.Add(this.btnKarneyPara);
-            this.groupTaamim.Items.Add(this.btnMerchaKfula);
-            this.groupTaamim.Items.Add(this.btnYerachBrnYomo);
-            this.groupTaamim.Items.Add(this.btnMeteg);
-            this.groupTaamim.Label = "טעמי המקרא";
-            this.groupTaamim.Name = "groupTaamim";
+            this.btnCleanNikud.Image = ((System.Drawing.Image)(resources.GetObject("btnCleanNikud.Image")));
+            this.btnCleanNikud.Label = "הסר ניקוד";
+            this.btnCleanNikud.Name = "btnCleanNikud";
+            this.btnCleanNikud.ShowImage = true;
+            this.btnCleanNikud.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnCleanNikud_Click);
+            // 
+            // btnNext
+            // 
+            this.btnNext.Image = ((System.Drawing.Image)(resources.GetObject("btnNext.Image")));
+            this.btnNext.Label = "הבא";
+            this.btnNext.Name = "btnNext";
+            this.btnNext.ShowImage = true;
+            this.btnNext.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnNext_Click_1);
+            // 
+            // btnPrev
+            // 
+            this.btnPrev.Image = ((System.Drawing.Image)(resources.GetObject("btnPrev.Image")));
+            this.btnPrev.Label = "הקודם";
+            this.btnPrev.Name = "btnPrev";
+            this.btnPrev.ShowImage = true;
+            this.btnPrev.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnPrev_Click);
             // 
             // btnKadma
             // 
@@ -469,6 +517,8 @@
             this.groupNikud.PerformLayout();
             this.groupActions.ResumeLayout(false);
             this.groupActions.PerformLayout();
+            this.groupSearchNoNikuk.ResumeLayout(false);
+            this.groupSearchNoNikuk.PerformLayout();
             this.groupTaamim.ResumeLayout(false);
             this.groupTaamim.PerformLayout();
             this.ResumeLayout(false);
@@ -524,6 +574,11 @@
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnKadma2;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnAzla;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnYetiv;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnCleanNikud;
+        internal Microsoft.Office.Tools.Ribbon.RibbonGroup groupSearchNoNikuk;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnNext;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnPrev;
+        internal Microsoft.Office.Tools.Ribbon.RibbonLabel label1;
     }
 
     partial class ThisRibbonCollection

@@ -463,6 +463,112 @@ namespace Nakdan
             var selection = Globals.ThisAddIn.Application.Selection;
             selection.TypeText("\u05BD");
         }
+
+        private void btnCleanNikud_Click(object sender, RibbonControlEventArgs e)
+        {
+            var selection = Globals.ThisAddIn.Application.Selection;
+
+            if (selection == null || string.IsNullOrEmpty(selection.Text))
+            {
+                System.Windows.Forms.MessageBox.Show("סמן תחילה טקסט לניקוי.");
+                return;
+            }
+
+            string text = selection.Text;
+
+            // הסרת ניקוד וטעמי מקרא
+            text = System.Text.RegularExpressions.Regex.Replace(
+                text,
+                @"[\u0591-\u05C7]",
+                ""
+            );
+
+            selection.Text = text;
+        }
+
+        private void button1_Click(object sender, RibbonControlEventArgs e)
+        {
+
+        }
+
+        private void btnNext_Click_1(object sender, RibbonControlEventArgs e)
+        {
+            FindUnpointedWord(true);
+        }
+
+        private void btnPrev_Click(object sender, RibbonControlEventArgs e)
+        {
+            FindUnpointedWord(false);
+        }
+
+        private void FindUnpointedWord(bool forward)
+        {
+            var app = Globals.ThisAddIn.Application;
+            var document = app.ActiveDocument;
+            var selection = app.Selection;
+
+            string text = document.Content.Text;
+
+            // זיהוי מילים בעברית, כולל מילים שכבר יש בהן ניקוד
+            var regex = new System.Text.RegularExpressions.Regex(
+                @"[\u05D0-\u05EA\u0591-\u05AF\u05B0-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]+"
+            );
+
+            var matches = regex.Matches(text);
+
+            int position = forward
+                ? selection.End
+                : selection.Start;
+
+            if (forward)
+            {
+                foreach (System.Text.RegularExpressions.Match match in matches)
+                {
+                    if (match.Index < position)
+                        continue;
+
+                    string cleanWord = DictionaryManager.RemoveNikud(match.Value);
+
+                    if (cleanWord == match.Value)
+                    {
+                        var range = document.Range(
+                            match.Index,
+                            match.Index + match.Length
+                        );
+
+                        range.Select();
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                for (int i = matches.Count - 1; i >= 0; i--)
+                {
+                    var match = matches[i];
+
+                    if (match.Index + match.Length > position)
+                        continue;
+
+                    string cleanWord = DictionaryManager.RemoveNikud(match.Value);
+
+                    if (cleanWord == match.Value)
+                    {
+                        var range = document.Range(
+                            match.Index,
+                            match.Index + match.Length
+                        );
+
+                        range.Select();
+                        return;
+                    }
+                }
+            }
+
+            System.Windows.Forms.MessageBox.Show(
+                "לא נמצאו מילים נוספות ללא ניקוד."
+            );
+        }
     }
 
 }
